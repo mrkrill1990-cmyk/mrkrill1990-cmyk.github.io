@@ -111,7 +111,7 @@ node g4l-oslo.js --help              :: help
 
 ## Files
 
-```
+```run
 g4l-oslo/
 ├─ index.html    graphical browser game, including all pixel art and game logic
 ├─ g4l-oslo.js   preserved terminal edition, demo bot, and selftests
