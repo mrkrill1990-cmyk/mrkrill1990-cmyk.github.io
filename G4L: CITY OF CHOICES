@@ -1,0 +1,610 @@
+PROJECT:
+G4L: CITY OF CHOICES
+
+GENRE:
+Open World Life Simulator
+City Simulation
+RPG
+Business Management
+
+ENGINE:
+Single HTML File
+Canvas 2D
+Vanilla JavaScript
+LocalStorage Save System
+
+========================================
+CORE PLAYER
+========================================
+
+Player Stats
+
+money
+bankBalance
+reputation
+health
+energy
+happiness
+
+house
+vehicle
+
+x
+y
+
+path
+
+Possible Paths:
+
+builder
+business
+shadow
+
+========================================
+WORLD MAP
+========================================
+
+Districts
+
+Riverside
+Downtown
+Old Town
+Harbor
+Neon Heights
+Hillside
+
+World Size
+
+5000x3500
+
+Features
+
+roads
+sidewalks
+parks
+buildings
+shops
+homes
+bank
+hospital
+police station
+paintball arena
+
+========================================
+MOVEMENT
+========================================
+
+Keyboard
+
+WASD Move
+
+SHIFT Sprint
+
+E Interact
+
+F Paintball
+
+M Phone
+
+TAB Map
+
+ESC Menu
+
+========================================
+NPC SYSTEM
+========================================
+
+NPC Types
+
+Civilian
+Student
+Mechanic
+Journalist
+TaxiDriver
+Police
+BusinessOwner
+Tourist
+Athlete
+Musician
+
+NPC Data
+
+name
+age
+job
+relationship
+money
+mood
+district
+
+NPC Daily Schedule
+
+wake up
+travel
+work
+shop
+eat
+go home
+sleep
+
+========================================
+QUEST SYSTEM
+========================================
+
+Mission Types
+
+Delivery
+Repair
+Photography
+Business
+Story
+Exploration
+
+Mission Rewards
+
+money
+reputation
+relationship
+
+Story Chapters
+
+Chapter 1
+Welcome to the City
+
+Chapter 2
+Shadows Downtown
+
+Chapter 3
+The Hidden Network
+
+Chapter 4
+Future of the City
+
+========================================
+PHONE SYSTEM
+========================================
+
+Apps
+
+Map
+Messages
+Missions
+Bank
+Properties
+Vehicles
+Businesses
+Relationships
+Radio
+Settings
+
+========================================
+PROPERTY SYSTEM
+========================================
+
+Hybel
+
+Apartment
+
+Townhouse
+
+Villa
+
+Penthouse
+
+Properties Store
+
+buy
+sell
+upgrade
+
+Furniture
+
+bed
+sofa
+tv
+desk
+plant
+gaming setup
+
+========================================
+VEHICLE SYSTEM
+========================================
+
+Bike
+
+Scooter
+
+Family Car
+
+SUV
+
+Sports Car
+
+Super Car
+
+Vehicle Data
+
+speed
+fuel
+condition
+upgradeLevel
+
+========================================
+BANK SYSTEM
+========================================
+
+Deposit
+
+Withdraw
+
+Loan
+
+Mortgage
+
+Interest
+
+Savings Account
+
+========================================
+BUSINESS SYSTEM
+========================================
+
+Cafe
+
+Car Workshop
+
+Music Studio
+
+Restaurant
+
+Hotel
+
+Store
+
+Business Data
+
+income
+employees
+maintenance
+
+========================================
+EMPLOYEE SYSTEM
+========================================
+
+name
+skill
+salary
+loyalty
+
+Roles
+
+cashier
+manager
+mechanic
+chef
+security
+
+========================================
+RELATIONSHIP SYSTEM
+========================================
+
+Single
+
+Friend
+
+Best Friend
+
+Dating
+
+Partner
+
+Engaged
+
+Married
+
+Relationship Data
+
+friendship
+attraction
+trust
+
+========================================
+FAMILY SYSTEM
+========================================
+
+Pets
+
+Shared Home
+
+Family Events
+
+Life Goals
+
+========================================
+PAINTBALL SYSTEM
+========================================
+
+Paint Blaster
+
+Paint Arena
+
+Stun Duration
+
+3 seconds
+
+Effect
+
+Stars Around Head
+
+Paintball Ranking
+
+Rookie
+Amateur
+Veteran
+Elite
+Champion
+Legend
+
+========================================
+POLICE SYSTEM
+========================================
+
+Heat Level
+
+0-100
+
+Consequences
+
+warning
+inspection
+fine
+reputation loss
+
+Police NPC Patrols
+
+========================================
+SKILL SYSTEM
+========================================
+
+Driving
+Business
+Charisma
+Fitness
+Creativity
+
+========================================
+WEATHER SYSTEM
+========================================
+
+Sunny
+Rain
+Fog
+Snow
+
+Effects
+
+visibility
+traffic
+npc behavior
+
+========================================
+DAY NIGHT SYSTEM
+========================================
+
+Sunrise
+
+Day
+
+Sunset
+
+Night
+
+Street Lights
+
+Building Lights
+
+========================================
+RADIO SYSTEM
+========================================
+
+Station 1
+
+Concrete Dreams
+
+Station 2
+
+Neon Nights
+
+Station 3
+
+Rise Above
+
+Station 4
+
+Rain On Riverside
+
+Station 5
+
+Shadow City
+
+Radio Controls
+
+play
+pause
+next
+previous
+volume
+
+========================================
+SAVE SYSTEM
+========================================
+
+localStorage
+
+Save Data
+
+player
+missions
+relationships
+properties
+businesses
+employees
+vehicles
+settings
+
+Auto Save
+
+30 seconds
+
+Manual Save
+
+Phone App
+
+========================================
+HUD
+========================================
+
+Money
+
+District
+
+House
+
+Vehicle
+
+Reputation
+
+Mission
+
+Time
+
+Weather
+
+========================================
+ENDINGS
+========================================
+
+City Hero
+
+Business Tycoon
+
+Family Life
+
+Property King
+
+Creative Legend
+
+Community Builder
+
+========================================
+
+G4L TAGLINE
+
+Every Choice Shapes Your Story
+
+function saveGame(){
+
+ localStorage.setItem(
+
+  SAVE,
+
+  JSON.stringify({
+
+   player,
+
+   relationship,
+
+   activeMission
+
+  })
+
+ );
+
+}
+const radioStations=[
+
+"Concrete Dreams",
+
+"Neon Nights",
+
+"Rise Above",
+
+"Shadow City",
+
+"Rain On Riverside"
+
+];
+for(let i=0;i<300;i++){
+
+ rain.push({
+
+  x:Math.random()*canvas.width,
+
+  y:Math.random()*canvas.height,
+
+  speed:6+Math.random()*5
+
+ });
+
+}
+if(npc.stunned){
+
+ ctx.font="20px Arial";
+
+ ctx.fillText(
+
+ "⭐ ⭐ ⭐",
+
+ npc.x-5,
+
+ npc.y-10
+
+ );
+
+}npc.stunned = true;
+
+npc.stunTime =
+Date.now();
+function firePaintball(){
+
+ paintballs.push({
+
+  x:player.x,
+
+  y:player.y,
+
+  dx:8,
+
+  dy:0
+
+ });
+
+}
+const paintballs = [];
+if(
+ relationship.friendship > 90 &&
+ relationship.attraction > 80
+){
+
+ relationship.status =
+ "Gift";
+
+}
+if(
+ relationship.friendship > 50
+){
+
+ relationship.status =
+ "Dating";
+
+}
+📱 G4L PHONE
+
+🗺️ Kart
+🎯 Oppdrag
+🏠 Eiendom
+🚗 Kjøretøy
+🏦 Bank
+💼 Bedrifter
+❤️ Relasjoner
+🎵 Radio
